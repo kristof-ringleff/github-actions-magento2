@@ -231,6 +231,7 @@ jobs:
         run: composer require "${{ steps.package.outputs.name }}:@dev" --no-install
         env:
           COMPOSER_AUTH: ${{ secrets.composer_auth }}
+          COMPOSER_MIRROR_PATH_REPOS: 1
 
       - name: Composer install
         working-directory: ${{ steps.setup-magento.outputs.path }}
